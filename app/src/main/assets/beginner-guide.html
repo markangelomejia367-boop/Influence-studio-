@@ -1,0 +1,328 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learn to build this app</title><style>body{font:16px/1.75 system-ui;margin:30px auto;padding:0 22px;max-width:900px;color:#25321c;background:#f2f5eb}h1,h2{line-height:1.25}h2{margin-top:40px}table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow:auto}td,th{border:1px solid #bac9ad;padding:10px;text-align:left}pre{overflow:auto;background:#172012;color:#d5f3a4;padding:20px;border-radius:10px}code{font-size:.88em}a{color:#426628}li{margin:10px 0}</style><h1>Learn app development with Influence Studio</h1>
+<p>This guide uses your own project as the example. You do not need to understand every file before making a useful change.</p>
+<h2>1. What you are building</h2>
+<p>The app has two parts. The learning interface uses HTML, CSS and JavaScript. A small native Android shell uses Kotlin to display that interface and communicate with Google. Google Drive stores an optional backup of each learner&#39;s progress. It does not run the app&#39;s code.</p>
+<table>
+<thead>
+<tr>
+<th>Language or tool</th>
+<th>Its job here</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HTML</td>
+<td>Describes the screen&#39;s structure</td>
+<td>A navigation bar and a lesson dialog</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>Controls appearance and layout</td>
+<td>Colors, spacing, mobile layout</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>Makes screens respond</td>
+<td>Open a lesson, check an answer, save progress</td>
+</tr>
+<tr>
+<td>Kotlin</td>
+<td>Connects to Android services</td>
+<td>Google sign-in and Drive authorization</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>Stores structured data</td>
+<td>Completed lesson IDs and answers</td>
+</tr>
+<tr>
+<td>XML</td>
+<td>Describes Android configuration and resources</td>
+<td>App permissions, theme and icon</td>
+</tr>
+<tr>
+<td>Gradle</td>
+<td>Downloads dependencies and builds Android</td>
+<td>Turn the source into an APK or AAB</td>
+</tr>
+<tr>
+<td>Git / GitHub</td>
+<td>Records changes / hosts the project</td>
+<td>Compare an edit or run an automated build</td>
+</tr>
+</tbody></table>
+<h2>2. Understand the folders</h2>
+<p>The Code folder in Google Drive mirrors this structure. Drive lets you inspect individual source files. Download and extract the ZIP to work on the whole project: Drive&#39;s browser interface is not an Android compiler.</p>
+<table>
+<thead>
+<tr>
+<th>Path from the project root</th>
+<th>Purpose</th>
+<th>Beginner priority</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>README.md</code></td>
+<td>Setup, current limitations and build steps</td>
+<td>Read first</td>
+</tr>
+<tr>
+<td><code>app/src/main/assets/index.html</code></td>
+<td>Screen structure</td>
+<td>Start here</td>
+</tr>
+<tr>
+<td><code>app/src/main/assets/style.css</code></td>
+<td>Interface design</td>
+<td>Change colors and spacing</td>
+</tr>
+<tr>
+<td><code>app/src/main/assets/curriculum.js</code></td>
+<td>Lessons, scenarios and research references</td>
+<td>Change lesson wording</td>
+</tr>
+<tr>
+<td><code>app/src/main/assets/app.js</code></td>
+<td>Navigation, progress and interface behavior</td>
+<td>Read after the first three files</td>
+</tr>
+<tr>
+<td><code>app/src/main/assets/beginner-guide.html</code></td>
+<td>A readable version of this guide</td>
+<td>Open in a browser</td>
+</tr>
+<tr>
+<td><code>app/src/main/java/com/angelo/influence/MainActivity.kt</code></td>
+<td>Android activity, Google identity and Drive calls</td>
+<td>Advanced step</td>
+</tr>
+<tr>
+<td><code>app/src/main/AndroidManifest.xml</code></td>
+<td>App entry point and permissions</td>
+<td>Learn before adding permissions</td>
+</tr>
+<tr>
+<td><code>app/src/main/res/values/styles.xml</code></td>
+<td>Native Android theme</td>
+<td>Small native design changes</td>
+</tr>
+<tr>
+<td><code>app/src/main/res/drawable/ic_launcher.xml</code></td>
+<td>Vector app icon</td>
+<td>Explore later</td>
+</tr>
+<tr>
+<td><code>app/build.gradle.kts</code></td>
+<td>Android version, package ID and dependencies</td>
+<td>Needed for Android builds</td>
+</tr>
+<tr>
+<td><code>settings.gradle.kts</code></td>
+<td>Project name, modules and repositories</td>
+<td>Usually leave alone initially</td>
+</tr>
+<tr>
+<td><code>build.gradle.kts</code></td>
+<td>Build plugin versions</td>
+<td>Usually leave alone initially</td>
+</tr>
+<tr>
+<td><code>gradle.properties</code></td>
+<td>Build settings</td>
+<td>Keep private keys out</td>
+</tr>
+<tr>
+<td><code>app/proguard-rules.pro</code></td>
+<td>Keeps the interface bridge working after shrinking</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td><code>.github/workflows/android.yml</code></td>
+<td>Automated build instructions</td>
+<td>Useful after a GitHub repository exists</td>
+</tr>
+<tr>
+<td><code>tests/curriculum.test.cjs</code></td>
+<td>Checks lesson data for basic mistakes</td>
+<td>Run after edits</td>
+</tr>
+<tr>
+<td><code>docs/RESEARCH.md</code></td>
+<td>Source provenance and evidence limits</td>
+<td>Read before adding claims</td>
+</tr>
+<tr>
+<td><code>docs/PLAY_RELEASE.md</code></td>
+<td>Steps still needed before publication</td>
+<td>Read before publishing</td>
+</tr>
+<tr>
+<td><code>docs/PRIVACY_DRAFT.md</code></td>
+<td>Privacy draft requiring production review</td>
+<td>Do not publish unchanged</td>
+</tr>
+<tr>
+<td><code>docs/VALIDATION.md</code></td>
+<td>What was checked and what remains unverified</td>
+<td>Read before installing a release</td>
+</tr>
+</tbody></table>
+<h2>3. Your first five-minute change</h2>
+<ol>
+<li>Download and extract the project ZIP on your computer. Keep an unchanged copy.</li>
+<li>Open the extracted folder in a code editor. Android Studio is needed later for native Android work; a text editor is enough for these first changes.</li>
+<li>Open <code>app/src/main/assets/index.html</code> in a modern browser and choose <strong>Explore interface preview</strong>. This is a preview; it cannot use Android Google sign-in.</li>
+<li>In <code>app.js</code>, find <code>A little insight.</code> and change only those words to <code>Learn one thing today.</code> Keep the surrounding punctuation and HTML tags.</li>
+<li>Save the file, refresh the browser and check the home screen. You have edited the app&#39;s visible content.</li>
+</ol>
+<p>If local-file restrictions prevent the preview loading, run <code>python3 -m http.server 8000</code> from the project folder and visit <code>http://localhost:8000/app/src/main/assets/index.html</code>. Windows may use <code>py -m http.server 8000</code> instead. Python is optional; a local preview server in your editor is another option.</p>
+<h2>4. Make a design change</h2>
+<p>Open <code>style.css</code>. The first rule defines reusable color variables. For example:</p>
+<pre><code class="language-css">--lime: #d5f3a4;
+</code></pre>
+<p>Try changing the value to <code>#c7ddff</code>. Save and refresh. Buttons and accents change because several rules use <code>var(--lime)</code>. Check that text is still readable. A pleasing color is useful only if the interface remains easy to use.</p>
+<h2>5. Understand variables, functions and events</h2>
+<p>A variable stores information. In <code>app.js</code>, <code>page</code> stores the active screen, such as <code>home</code> or <code>learn</code>.</p>
+<p>A function groups steps into a named action. <code>render()</code> updates the visible screen. <code>save()</code> records progress. <code>openLesson(id)</code> displays a chosen lesson.</p>
+<p>An event happens when someone interacts. A button&#39;s <code>onclick</code> function runs after a tap. In this simplified example:</p>
+<pre><code class="language-javascript">button.onclick = () =&gt; {
+  page = &#39;learn&#39;;
+  render();
+};
+</code></pre>
+<p>The tap changes <code>page</code>, then asks the interface to redraw. This example explains the existing pattern; do not paste it by itself because <code>button</code> needs to refer to an actual HTML element.</p>
+<h2>6. Edit one lesson safely</h2>
+<p>Open <code>curriculum.js</code>. It contains <code>sources</code> and <code>lessons</code>. Each lesson starts as an array, then the final <code>.map(...)</code> converts the arrays into named objects.</p>
+<table>
+<thead>
+<tr>
+<th>Array position</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>Unique ID used for saving progress</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Visible title</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Learning path</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Source ID, matching an entry in <code>sources</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Decorative symbol</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Lesson explanation</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Scenario question</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Four answer options</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Correct answer index: 0, 1, 2 or 3</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Explanation of the answer</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Real-world practice prompt</td>
+</tr>
+</tbody></table>
+<p>First change just a title or practice prompt. Keep the ID stable: stored progress depends on it. To add a lesson later, copy an existing array, give it a new unique ID and source reference, and carefully update its answer index. Update the lesson-count test when intentionally changing the curriculum size. Some descriptive counts in the interface and documentation also need updating.</p>
+<p>Run from the project folder if Node.js is installed:</p>
+<pre><code class="language-sh">node --test tests/curriculum.test.cjs
+</code></pre>
+<p>These tests find some structural mistakes. They do not decide whether a psychology claim is true or an answer is educationally useful. Read the source and manually review the scenario too.</p>
+<h2>7. Follow the data through the app</h2>
+<p>When you answer a question, JavaScript records your first answer under the lesson ID. Local storage keeps that progress in an account-specific space. When you choose Back up now, the interface sends the progress JSON to Kotlin through <code>AndroidApp.drive(...)</code>.</p>
+<p>Kotlin asks Google for Drive permission, then uses a short-lived access token to write a JSON file in your own Drive application data folder. The token never needs to enter the lesson interface. A restore replaces the local progress after your confirmation. The backup does not contain book chapters or a copy of your whole Drive.</p>
+<p>Only the packaged local interface is loaded in the app&#39;s WebView. External paper links open in a separate browser. Do not change this to load arbitrary websites inside the privileged WebView: those pages must not gain access to the native bridge.</p>
+<h2>8. Build a phone app</h2>
+<p>The browser preview is the easiest first step. To install the Android app, open the project in Android Studio and follow the README&#39;s JDK, SDK and Gradle setup. The project does not yet include a Gradle wrapper binary; generate it with the documented command or use installed Gradle 8.11.1.</p>
+<p>An <strong>APK</strong> is an Android package you can install for testing. An <strong>AAB</strong> is a publishing bundle used by Google Play to generate device-specific downloads. Uploading an AAB does not by itself publish the app.</p>
+<p>Google sign-in requires your own configured Google Cloud OAuth client IDs and matching signing certificates. You can explore the browser preview before setting these up. The current native app requires Google sign-in and intentionally does not include a fake production login.</p>
+<h2>9. Learn in this order</h2>
+<table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Small task</th>
+<th>What you learn</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Change a heading</td>
+<td>Find code and see a result</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Change an accent color</td>
+<td>CSS variables</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Edit one practice prompt</td>
+<td>Data and content</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Read a button handler</td>
+<td>Events and functions</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Follow <code>save()</code> and <code>load()</code></td>
+<td>State and persistence</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Inspect one test</td>
+<td>Basic automated checks</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Open the Android project</td>
+<td>Native packaging</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Configure Google access</td>
+<td>Authentication versus authorization</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Make a Git commit</td>
+<td>Track a working version</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Build and test on a phone</td>
+<td>Check real device behavior</td>
+</tr>
+</tbody></table>
+<p>For reliable learning references, use MDN&#39;s HTML/CSS/JavaScript guides, Android Developers&#39; beginner courses and Kotlin&#39;s official documentation. You can also ask for explanations of individual functions from this project.</p>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development">https://developer.mozilla.org/en-US/docs/Learn_web_development</a></li>
+<li><a href="https://developer.android.com/courses">https://developer.android.com/courses</a></li>
+<li><a href="https://kotlinlang.org/docs/home.html">https://kotlinlang.org/docs/home.html</a></li>
+</ul>
+<p>Start with one small change at a time. When something breaks, read the error, undo the last change if needed, and retry a smaller edit.</p>
+</html>
