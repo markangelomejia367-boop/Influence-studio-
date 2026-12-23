@@ -1,0 +1,52 @@
+name: Android build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/*.test.cjs
+      - name: Install Android SDK 36 & Build Tools
+        run: |
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -maxdepth 3 -name sdkmanager | sort -V | tail -n 1)"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" 'platforms;android-36' 'build-tools;35.0.0'
+      - run: chmod +x ./gradlew
+      - run: ./gradlew assembleDemoDebug assembleStandardDebug bundleStandardRelease -PGOOGLE_WEB_CLIENT_ID="$GOOGLE_WEB_CLIENT_ID"
+        env:
+          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
+      - name: Check APK download size budget
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          for p in [
+              Path('app/build/outputs/apk/demo/debug/app-demo-debug.apk'),
+              Path('app/build/outputs/apk/standard/debug/app-standard-debug.apk'),
+          ]:
+              n = p.stat().st_size
+              print(f'{p.name}: {n:,} bytes ({n / 1_048_576:.2f} MiB)')
+              assert n <= 150_000_000, f'{p.name} exceeds 150 MB budget'
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: influence-studio-demo-apk
+          path: app/build/outputs/apk/demo/debug/*.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: influence-studio-standard-android
+          path: |
+            app/build/outputs/apk/standard/debug/*.apk
+            app/build/outputs/bundle/standardRelease/*.aab
